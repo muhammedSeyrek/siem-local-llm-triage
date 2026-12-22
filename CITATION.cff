@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+title: siem-local-llm-triage
+message: >-
+  If you use this software or the corpus it produces, please cite it using the
+  metadata below.
+type: software
+authors:
+  - given-names: Muhammed
+    family-names: Seyrek
+repository-code: https://github.com/muhammedSeyrek/siem-local-llm-triage
+abstract: >-
+  Privacy-preserving triage of SIEM alerts using locally deployed large language
+  models with retrieval-augmented generation over MITRE ATT&CK. Consumes Wazuh and
+  Suricata alerts, classifies and enriches them against a local ATT&CK knowledge
+  base, and produces an escalation recommendation without any alert content
+  leaving the organizational perimeter.
+keywords:
+  - SIEM
+  - Wazuh
+  - large language models
+  - retrieval-augmented generation
+  - MITRE ATT&CK
+  - privacy-preserving
+  - security operations center
+  - local inference
+license: Apache-2.0
+references:
+  - type: article
+    title: >-
+      Memory Safety and Network Communication in Programming Languages: A Cyber
+      Security-Focused Comparative and Empirical Analysis of Rust, Go, Haskell and
+      Other Modern Languages
+    authors:
+      - given-names: M.
+        family-names: Yıldırım
+      - given-names: Muhammed
+        family-names: Seyrek
+    journal: Karadeniz Fen Bilimleri Dergisi
+    year: 2026
+    volume: 16
+    issue: 4
+    start: 1646
+    end: 1672
+    doi: 10.31466/kfbd.1976620
+    notes: >-
+      The implementation language of each component in this repository follows the
+      measurements reported in this article.
