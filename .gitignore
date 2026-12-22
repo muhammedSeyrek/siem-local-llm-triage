@@ -18,3 +18,11 @@ target/
 .DS_Store
 Thumbs.db
 .env
+
+# The full corpus is ~2 GB and is published on Zenodo, not here: GitHub's LFS
+# quota is 1 GB. The repository carries corpus/VERSION and corpus/SHA256SUMS,
+# which pin it, plus the splits under corpus/splits/, which are small enough.
+corpus/corpus_v*.jsonl
+corpus/*_normalize_stats.json
+corpus/*_align_report.json
+corpus/*_event_align_report.json
