@@ -301,6 +301,16 @@ def main(argv: list[str] | None = None) -> int:
         ),
     )
     parser.add_argument(
+        "--scenarios",
+        nargs="+",
+        metavar="NAME",
+        help=(
+            "Process only these scenarios, e.g. --scenarios russellmitchell. "
+            "Phase 7 splits train and test by scenario, so this is also how those "
+            "subsets are built. Default: all scenarios found."
+        ),
+    )
+    parser.add_argument(
         "--limit-per-file",
         type=int,
         default=0,
@@ -314,6 +324,15 @@ def main(argv: list[str] | None = None) -> int:
 
     # Sorted, so the corpus is byte-identical across runs on the same input.
     files = sorted(raw_dir.glob("*_wazuh.json"))
+    if args.scenarios:
+        wanted = set(args.scenarios)
+        available = {_scenario_of(f) for f in files}
+        unknown = wanted - available
+        if unknown:
+            parser.error(
+                f"unknown scenario(s) {sorted(unknown)}; available: {sorted(available)}"
+            )
+        files = [f for f in files if _scenario_of(f) in wanted]
     if not files:
         parser.error(f"no *_wazuh.json files under {raw_dir}")
 

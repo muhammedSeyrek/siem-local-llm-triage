@@ -190,3 +190,22 @@ def test_rule_level_histogram_is_collected(tmp_path):
     stats = Stats()
     list(normalize_file(p, stats))
     assert stats.rule_level_hist == {3: 2, 5: 1}
+
+
+def test_scenario_filter_selects_and_validates(tmp_path, capsys):
+    from soctriage.corpus.normalize import main
+
+    raw = tmp_path / "raw" / "ait_ads"
+    raw.mkdir(parents=True)
+    for scenario in ("fox", "shaw"):
+        (raw / f"{scenario}_wazuh.json").write_text(WAZUH_LOG + "\n", encoding="utf-8")
+    out = tmp_path / "corpus.jsonl"
+
+    assert main(["--raw", str(tmp_path / "raw"), "--out", str(out),
+                 "--scenarios", "fox"]) == 0
+    written = [json.loads(line) for line in out.read_text(encoding="utf-8").splitlines()]
+    assert {a["scenario"] for a in written} == {"fox"}
+
+    with pytest.raises(SystemExit):
+        main(["--raw", str(tmp_path / "raw"), "--out", str(out),
+              "--scenarios", "nosuch"])
