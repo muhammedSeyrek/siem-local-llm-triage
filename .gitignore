@@ -1,0 +1,20 @@
+# Never committed - STRUCTURE.md section 5
+corpus/raw/
+*.gguf
+*.safetensors
+models/
+__pycache__/
+.venv/
+target/
+.pytest_cache/
+.chroma/
+*.log
+
+# Additional local noise
+*.py[cod]
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.env

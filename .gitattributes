@@ -1,0 +1,15 @@
+# git-lfs tracking - STRUCTURE.md section 5
+corpus/*.jsonl        filter=lfs diff=lfs merge=lfs -text
+corpus/splits/*.jsonl filter=lfs diff=lfs merge=lfs -text
+attack_kb/*.npy       filter=lfs diff=lfs merge=lfs -text
+results/**/*.jsonl    filter=lfs diff=lfs merge=lfs -text
+analysis/out/*.pdf    filter=lfs diff=lfs merge=lfs -text
+
+# The manifest is the provenance record and must stay readable in diffs and on
+# the GitHub web view, so it is deliberately NOT tracked by lfs.
+results/_manifest.jsonl -filter -diff -merge text
+
+# Keep line endings stable across the Windows workstation and the Linux lab hosts.
+* text=auto eol=lf
+*.sh  text eol=lf
+*.ps1 text eol=crlf

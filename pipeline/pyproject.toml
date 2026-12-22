@@ -1,0 +1,74 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "soctriage"
+version = "0.1.0"
+description = "Local-LLM + RAG triage of SIEM alerts: research pipeline"
+readme = "../README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11,<3.13"
+
+# Core dependencies only. Anything that pulls CUDA wheels lives in an optional
+# group so the pipeline stays installable on the annotation and analysis hosts.
+dependencies = [
+  "numpy>=1.26,<3",
+  "pyyaml>=6.0",
+  "orjson>=3.10",
+  "httpx>=0.27",
+  "tqdm>=4.66",
+  "platformdirs>=4.2",
+]
+
+[project.optional-dependencies]
+retrieval = [
+  "sentence-transformers>=3.0",
+  "chromadb>=0.5",
+]
+metrics = [
+  "scikit-learn>=1.5",
+  "scipy>=1.13",
+  "statsmodels>=0.14",
+  "pandas>=2.2",
+]
+privacy = [
+  "presidio-analyzer>=2.2",
+  "presidio-anonymizer>=2.2",
+]
+finetune = [
+  "torch>=2.3",
+  "transformers>=4.44",
+  "peft>=0.12",
+  "trl>=0.9",
+  "bitsandbytes>=0.43",
+  "datasets>=2.20",
+]
+figures = [
+  "matplotlib>=3.9",
+]
+dev = [
+  "pytest>=8.2",
+  "ruff>=0.6",
+  "mypy>=1.11",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/soctriage"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
