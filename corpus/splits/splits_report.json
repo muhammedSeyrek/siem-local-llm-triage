@@ -1,0 +1,173 @@
+{
+  "seed": "corpus_v1",
+  "max_name_share": 0.1,
+  "nested": true,
+  "splits": [
+    {
+      "name": "full_20k",
+      "requested": 20000,
+      "selected": 20000,
+      "short_by": 0,
+      "strata": 64,
+      "alert_name_ceiling": 2000,
+      "names_hitting_the_ceiling": {
+        "Web server 400 error code.": 46319,
+        "IDS event.": 1834,
+        "Dovecot Authentication Success.": 1627
+      },
+      "by_scenario": {
+        "fox": 3736,
+        "harrison": 3944,
+        "russellmitchell": 640,
+        "santos": 2089,
+        "shaw": 1161,
+        "wardbeck": 1376,
+        "wheeler": 3802,
+        "wilson": 3252
+      },
+      "by_label": {
+        "benign": 14513,
+        "ambiguous": 5487
+      },
+      "by_source": {
+        "wazuh": 13168,
+        "suricata": 6832
+      },
+      "by_level_band": {
+        "low": 10464,
+        "mid": 5379,
+        "high": 4157
+      },
+      "top_alert_names": {
+        "SURICATA TLS invalid record/traffic": 2000,
+        "SURICATA TLS invalid handshake message": 2000,
+        "Multiple web server 400 error codes from same source ip.": 2000,
+        "Dovecot Authentication Success.": 2000,
+        "Web server 400 error code.": 2000,
+        "IDS event.": 2000,
+        "ET INFO Observed DNS Query to .biz TLD": 2000,
+        "ClamAV database update": 1482,
+        "Multiple IDS alerts for same id.": 1295,
+        "ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management": 582,
+        "Apache: Attempt to access forbidden file or directory.": 425,
+        "Multiple IDS events from same source ip.": 397,
+        "Suspicious URL access.": 371,
+        "Multiple IDS alerts for same id (ignoring now this id).": 289,
+        "Dovecot Invalid User Login Attempt.": 188
+      }
+    },
+    {
+      "name": "core_2000",
+      "requested": 2000,
+      "selected": 2000,
+      "short_by": 0,
+      "strata": 64,
+      "alert_name_ceiling": 200,
+      "names_hitting_the_ceiling": {
+        "Web server 400 error code.": 1800,
+        "Dovecot Authentication Success.": 964,
+        "IDS event.": 579,
+        "SURICATA TLS invalid record/traffic": 570,
+        "SURICATA TLS invalid handshake message": 561,
+        "Multiple web server 400 error codes from same source ip.": 439,
+        "ET INFO Observed DNS Query to .biz TLD": 8
+      },
+      "by_scenario": {
+        "fox": 373,
+        "harrison": 396,
+        "russellmitchell": 63,
+        "santos": 208,
+        "shaw": 116,
+        "wardbeck": 138,
+        "wheeler": 381,
+        "wilson": 325
+      },
+      "by_label": {
+        "benign": 1451,
+        "ambiguous": 549
+      },
+      "by_source": {
+        "wazuh": 1318,
+        "suricata": 682
+      },
+      "by_level_band": {
+        "low": 1044,
+        "mid": 539,
+        "high": 417
+      },
+      "top_alert_names": {
+        "SURICATA TLS invalid record/traffic": 200,
+        "SURICATA TLS invalid handshake message": 200,
+        "Multiple web server 400 error codes from same source ip.": 200,
+        "Dovecot Authentication Success.": 200,
+        "Web server 400 error code.": 200,
+        "IDS event.": 200,
+        "ET INFO Observed DNS Query to .biz TLD": 200,
+        "ClamAV database update": 143,
+        "Multiple IDS alerts for same id.": 126,
+        "ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management": 55,
+        "Multiple IDS events from same source ip.": 43,
+        "Dovecot Invalid User Login Attempt.": 35,
+        "Suspicious URL access.": 32,
+        "Multiple IDS alerts for same id (ignoring now this id).": 29,
+        "Apache: Attempt to access forbidden file or directory.": 27
+      }
+    },
+    {
+      "name": "screen_500",
+      "requested": 500,
+      "selected": 500,
+      "short_by": 0,
+      "strata": 62,
+      "alert_name_ceiling": 50,
+      "names_hitting_the_ceiling": {
+        "Web server 400 error code.": 150,
+        "SURICATA TLS invalid handshake message": 38,
+        "Multiple web server 400 error codes from same source ip.": 33,
+        "SURICATA TLS invalid record/traffic": 12,
+        "Dovecot Authentication Success.": 11,
+        "IDS event.": 4
+      },
+      "by_scenario": {
+        "fox": 94,
+        "harrison": 101,
+        "russellmitchell": 15,
+        "santos": 53,
+        "shaw": 28,
+        "wardbeck": 33,
+        "wheeler": 96,
+        "wilson": 80
+      },
+      "by_label": {
+        "benign": 365,
+        "ambiguous": 135
+      },
+      "by_source": {
+        "wazuh": 329,
+        "suricata": 171
+      },
+      "by_level_band": {
+        "low": 261,
+        "mid": 135,
+        "high": 104
+      },
+      "top_alert_names": {
+        "SURICATA TLS invalid record/traffic": 50,
+        "SURICATA TLS invalid handshake message": 50,
+        "Multiple web server 400 error codes from same source ip.": 50,
+        "Dovecot Authentication Success.": 50,
+        "Web server 400 error code.": 50,
+        "IDS event.": 50,
+        "ET INFO Observed DNS Query to .biz TLD": 46,
+        "ClamAV database update": 36,
+        "Multiple IDS alerts for same id.": 32,
+        "ET POLICY GNU/Linux APT User-Agent Outbound likely related to package management": 16,
+        "Dovecot Invalid User Login Attempt.": 13,
+        "Multiple IDS events from same source ip.": 8,
+        "Multiple IDS alerts for same id (ignoring now this id).": 7,
+        "Apache: Attempt to access forbidden file or directory.": 7,
+        "First time this IDS alert is generated.": 5
+      }
+    }
+  ]
+}

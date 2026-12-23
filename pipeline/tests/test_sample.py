@@ -1,5 +1,7 @@
 """Tests for stratified split selection."""
 
+from collections import Counter
+
 import pytest
 
 from soctriage.corpus.sample import level_band, select, stratum_of
@@ -121,3 +123,62 @@ def test_pool_smaller_than_the_request():
     chosen, report = select(pool, 100, seed="k")
     assert len(chosen) == 10
     assert report.short_by == 90
+
+
+def _corpus(tmp_path, alerts):
+    import json as _json
+    p = tmp_path / "c.jsonl"
+    p.write_text("\n".join(_json.dumps(a) for a in alerts) + "\n", encoding="utf-8")
+    return p
+
+
+def test_streaming_matches_the_in_memory_selection(tmp_path):
+    from soctriage.corpus.sample import select_streaming
+
+    pool = [alert(i, scenario=f"s{i % 6}", level=(i % 13), name=f"n{i % 45}")
+            for i in range(12000)]
+    want, _ = select(pool, 600, seed="k")
+    got, _ = select_streaming(_corpus(tmp_path, pool), 600, seed="k")
+    assert {a["alert_id"] for a in got} == {a["alert_id"] for a in want}
+
+
+def test_streaming_enforces_the_ceiling(tmp_path):
+    from soctriage.corpus.sample import select_streaming
+
+    pool = [alert(i, name="dominant") for i in range(9000)]
+    pool += [alert(9000 + i, name=f"o{i % 90}") for i in range(1000)]
+    got, report = select_streaming(_corpus(tmp_path, pool), 1000, seed="k")
+    counts = Counter(a["alert_name"] for a in got)
+    assert counts["dominant"] <= report.name_ceiling == 100
+
+
+def test_streaming_emits_in_corpus_order(tmp_path):
+    from soctriage.corpus.sample import select_streaming
+
+    pool = [alert(i, scenario=f"s{i % 4}", name=f"n{i % 30}") for i in range(4000)]
+    got, _ = select_streaming(_corpus(tmp_path, pool), 200, seed="k")
+    ids = [a["alert_id"] for a in got]
+    order = {a["alert_id"]: n for n, a in enumerate(pool)}
+    assert ids == sorted(ids, key=lambda i: order[i])
+
+
+def test_streaming_on_an_empty_corpus(tmp_path):
+    from soctriage.corpus.sample import select_streaming
+
+    got, report = select_streaming(_corpus(tmp_path, []), 100, seed="k")
+    assert got == [] and report.selected == 0
+
+
+def test_streaming_reaches_the_best_attainable_size_under_the_ceiling(tmp_path):
+    """With a skewed corpus the fill phase must still reach sum(min(count, ceiling))."""
+    from soctriage.corpus.sample import select_streaming
+
+    pool = [alert(i, name="dominant") for i in range(50000)]
+    for n in range(30):
+        pool += [alert(100000 + n * 500 + i, name=f"rare{n}") for i in range(500)]
+    got, report = select_streaming(_corpus(tmp_path, pool), 2000, seed="k")
+    # ceiling is 200: 200 from "dominant" plus 30 rare names of 200 each is ample.
+    assert report.selected == 2000
+    counts = Counter(a["alert_name"] for a in got)
+    assert counts["dominant"] == 200
+    assert len(counts) > 10
