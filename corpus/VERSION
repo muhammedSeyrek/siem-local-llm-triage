@@ -1,0 +1,31 @@
+corpus_version: v1
+built: 2026-12-23T07:57:40+00:00
+git_commit: 5d9481064a879868919a3de83307e02d788e9e89
+
+sources:
+  ait_ads: https://zenodo.org/records/8263181  (alerts, 8 scenarios, Wazuh and Suricata)
+  ait_ldsv2: https://zenodo.org/records/5789064  (russellmitchell only, event-level annotations)
+
+normalize:
+  alerts_written: 2600263
+  lines_read: 2600263
+  parse_failures: 0
+  missing_timestamp: 0
+  min_rule_level: 0  (no operational funnel applied at this stage)
+  by_source: {"wazuh": 2293628, "suricata": 306635}
+
+align (window-based, labels.csv):
+  ambiguous: 1717524
+  benign: 882739
+
+splits (nested, seed=corpus_v1, max_name_share=0.1):
+  full_20k: 20000 of 20000 requested, 64 strata
+  core_2000: 2000 of 2000 requested, 64 strata
+  screen_500: 500 of 500 requested, 62 strata
+
+notes:
+  corpus_v1.jsonl is published on Zenodo, not in this repository: it exceeds
+  the GitHub LFS quota. Its SHA-256 is pinned in SHA256SUMS.
+  Positive labels do not come from the window alignment: in-window alerts are
+  labelled ambiguous. They come from the annotated golden subset and, for
+  russellmitchell, from the AIT-LDSv2 event-level annotations.
