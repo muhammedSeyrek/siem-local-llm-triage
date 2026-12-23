@@ -231,11 +231,77 @@ class LlamaClient:
         raise ServerError(str(last))
 
 
+
+# A ladder of grammars, each adding one GBNF construct to the one before. Posting
+# them in order shows exactly which construct a given llama.cpp build rejects,
+# instead of leaving "failed to parse grammar" to be guessed at.
+GBNF_LADDER: list[tuple[str, str]] = [
+    ("literal", r'root ::= "ok"'),
+    ("alternation", r'root ::= "a" | "b"'),
+    ("char class", r"root ::= [0-9]"),
+    ("plus repetition", r"root ::= [0-9]+"),
+    ("star repetition", r'root ::= "x" [0-9]*'),
+    ("optional", r'root ::= "a" "b"?'),
+    ("grouping", r'root ::= ("a" "b")? "c"'),
+    ("rule reference", "root ::= digit digit\ndigit ::= [0-9]"),
+    ("escaped quote", r'root ::= "\"hello\""'),
+    ("newline escape", 'root ::= "a" nl "b"\nnl ::= "\\n"'),
+    ("negated class", r'root ::= [^"\\]+'),
+    ("hex escape in class", r'root ::= [^"\\\x7F\x00-\x1F]+'),
+    ("bounded repetition", r"root ::= [0-9]{1,3}"),
+]
+
+
+def _bisect(base_url: str) -> int:
+    """Report which GBNF constructs this server accepts."""
+    try:
+        from .grammar import TRIAGE_GBNF
+    except ImportError:
+        import pathlib
+        import sys
+
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+        from soctriage.inference.grammar import TRIAGE_GBNF
+
+    client = LlamaClient(HttpxTransport(base_url), max_attempts=1, timeout=60.0)
+    if not client.health():
+        print(f"server at {base_url} is not healthy")
+        return 1
+
+    failed = []
+    for label, grammar in [*GBNF_LADDER, ("full triage grammar", TRIAGE_GBNF)]:
+        try:
+            client.complete("Say ok.", grammar=grammar, n_predict=8)
+            print(f"  ok      {label}")
+        except ServerError as exc:
+            detail = str(exc)
+            marker = "parse grammar" in detail
+            print(f"  FAILED  {label}" + ("  (grammar rejected)" if marker else f"  {detail[:120]}"))
+            failed.append(label)
+
+    if failed:
+        print("")
+        print("rejected: " + ", ".join(failed))
+        return 1
+    print("")
+    print("every construct is accepted")
+    return 0
+
+
 def _probe(base_url: str) -> int:
     """Check a running server end to end: health, props, and one constrained
     generation. Run this before a sweep; it is far cheaper than discovering at
     hour three that the grammar was never applied."""
-    from .grammar import TRIAGE_GBNF, parse_response
+    try:
+        from .grammar import TRIAGE_GBNF, parse_response
+    except ImportError:
+        # Run as a script rather than as a module: put the package root on the
+        # path so the probe works from a plain `python path/to/llama_client.py`.
+        import pathlib
+        import sys
+
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+        from soctriage.inference.grammar import TRIAGE_GBNF, parse_response
 
     client = LlamaClient(HttpxTransport(base_url))
     if not client.health():
@@ -269,4 +335,7 @@ if __name__ == "__main__":
 
     ap = argparse.ArgumentParser(description="Probe a running llama.cpp server.")
     ap.add_argument("--url", default="http://127.0.0.1:8080")
-    raise SystemExit(_probe(ap.parse_args().url))
+    ap.add_argument("--bisect", action="store_true",
+                    help="Report which GBNF constructs this build accepts.")
+    args = ap.parse_args()
+    raise SystemExit(_bisect(args.url) if args.bisect else _probe(args.url))

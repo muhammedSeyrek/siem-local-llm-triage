@@ -41,38 +41,25 @@ SEVERITIES = ("low", "medium", "high", "critical")
 # MITRE ATT&CK technique or sub-technique, e.g. T1110 or T1110.001.
 TECHNIQUE_RE = re.compile(r"^T\d{4}(?:\.\d{3})?$")
 
-# Bounds keep a derailed generation from running to the context limit. They are
-# enforced again in the parser, since a grammar cannot count repetitions beyond
-# what is written out.
+# Length bounds are enforced in the parser, not the grammar. Bounded repetition
+# ({m,n}) is not accepted by every llama.cpp build, and a grammar that fails to
+# parse takes the whole run with it, so the grammar sticks to constructs that
+# have been in GBNF from the start: literals, character classes, alternation,
+# grouping, ? and +. Runaway generation is capped by n_predict instead.
 MAX_TECHNIQUES = 3
 MAX_ANALYSIS_CHARS = 600
 MAX_RECOMMENDATION_CHARS = 300
 
-TRIAGE_GBNF = r"""
-root ::= "{" nl
-  "  \"classification\": " classification "," nl
-  "  \"confidence\": " confidence "," nl
-  "  \"severity\": " severity "," nl
-  "  \"techniques\": " techniques "," nl
-  "  \"analysis\": " text "," nl
-  "  \"recommendation\": " text nl
-  "}"
-
+TRIAGE_GBNF = r"""root ::= "{" nl "  \"classification\": " classification "," nl "  \"confidence\": " confidence "," nl "  \"severity\": " severity "," nl "  \"techniques\": " techniques "," nl "  \"analysis\": " text "," nl "  \"recommendation\": " text nl "}"
 classification ::= "\"attack\"" | "\"benign\"" | "\"ambiguous\""
-severity       ::= "\"low\"" | "\"medium\"" | "\"high\"" | "\"critical\""
-
-# Two decimals in [0.00, 1.00]. Written out rather than left to a number rule so
-# that the model cannot emit 1.7 or scientific notation.
+severity ::= "\"low\"" | "\"medium\"" | "\"high\"" | "\"critical\""
 confidence ::= "0." digit digit | "1.00"
-
 techniques ::= "[]" | "[" technique ("," " " technique)? ("," " " technique)? "]"
-technique  ::= "\"T" digit digit digit digit ("." digit digit digit)? "\""
-
-text ::= "\"" char{1,600} "\""
-char ::= [^"\\\x00-\x1F] | "\\" ["\\/bfnrt]
-
+technique ::= "\"T" digit digit digit digit ("." digit digit digit)? "\""
+text ::= "\"" char+ "\""
+char ::= [^"\\\x7F\x00-\x1F]
 digit ::= [0-9]
-nl    ::= "\n"
+nl ::= "\n"
 """
 
 
