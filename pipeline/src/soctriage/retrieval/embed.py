@@ -124,7 +124,16 @@ def load_embeddings(out_dir: Path, techniques_path: Path | None = None) -> Embed
                         model=str(meta["model"]), source_sha256=str(meta["techniques_sha256"]))
 
 
-def sentence_transformer_encoder(model_name: str = DEFAULT_MODEL) -> Encoder:
+def sentence_transformer_encoder(model_name: str = DEFAULT_MODEL,
+                                 prefix: str = "") -> Encoder:
+    """Build an encoder. `prefix` carries the model's retrieval instruction.
+
+    BGE and e5 models expect an instruction on the query side and none on the
+    document side, so the knowledge base is embedded with no prefix and queries
+    are embedded with one. Passing the wrong one silently costs retrieval
+    quality without raising anything.
+    """
+
     try:
         from sentence_transformers import SentenceTransformer
     except ImportError as exc:
@@ -137,7 +146,8 @@ def sentence_transformer_encoder(model_name: str = DEFAULT_MODEL) -> Encoder:
     model = SentenceTransformer(model_name)
 
     def encode(texts: Sequence[str]) -> np.ndarray:
-        return model.encode(list(texts), convert_to_numpy=True,
+        prepared = [prefix + t for t in texts] if prefix else list(texts)
+        return model.encode(prepared, convert_to_numpy=True,
                             normalize_embeddings=False, show_progress_bar=False)
 
     return encode
