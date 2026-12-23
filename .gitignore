@@ -26,3 +26,8 @@ corpus/corpus_v*.jsonl
 corpus/*_normalize_stats.json
 corpus/*_align_report.json
 corpus/*_event_align_report.json
+
+# The downloaded STIX bundle, 55 MB. attack_kb/attack_version.txt pins its
+# version and SHA-256, and build_kb.py re-downloads it on demand, so the bundle
+# itself does not belong in the repository.
+attack_kb/.stix_cache.json
