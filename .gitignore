@@ -31,3 +31,6 @@ corpus/*_event_align_report.json
 # version and SHA-256, and build_kb.py re-downloads it on demand, so the bundle
 # itself does not belong in the repository.
 attack_kb/.stix_cache.json
+tmp_*.jsonl
+tmp_*_report.json
+tmp_*_stats.json

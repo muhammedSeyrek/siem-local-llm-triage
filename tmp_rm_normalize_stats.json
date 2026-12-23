@@ -1,0 +1,31 @@
+{
+  "lines_read": 41488,
+  "alerts_written": 41488,
+  "parse_failures": 0,
+  "dropped_below_level": 0,
+  "missing_timestamp": 0,
+  "by_source": {
+    "wazuh": 32302,
+    "suricata": 9186
+  },
+  "by_scenario": {
+    "russellmitchell": 41488
+  },
+  "rule_level_hist": {
+    "3": 24455,
+    "5": 7274,
+    "6": 8976,
+    "8": 47,
+    "10": 729,
+    "11": 7
+  },
+  "key_shapes": {
+    "@timestamp,agent,decoder,full_log,id,input,location,manager,predecoder,rule": 15242,
+    "@timestamp,agent,data,decoder,id,input,location,manager,rule": 9186,
+    "@timestamp,agent,data,decoder,full_log,id,input,location,manager,rule": 7170,
+    "@timestamp,agent,data,decoder,full_log,id,input,location,manager,predecoder,rule": 5943,
+    "@timestamp,GeoLocation,agent,data,decoder,full_log,id,input,location,manager,predecoder,rule": 3385,
+    "@timestamp,agent,data,decoder,full_log,id,input,location,manager,previous_output,rule": 550,
+    "@timestamp,agent,data,decoder,full_log,id,input,location,manager,predecoder,previous_output,rule": 12
+  }
+}

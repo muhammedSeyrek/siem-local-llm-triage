@@ -1,0 +1,106 @@
+# Ground truth for retrieval evaluation: AIT attack phases mapped to ATT&CK.
+#
+# Version 1 - 2026-12-23. ATT&CK v20.1.
+#
+# The AIT data sets label attacks by phase, not by ATT&CK technique, so
+# retrieval cannot be scored against them directly. This file supplies the
+# missing link. It is written by hand and every row carries its reasoning,
+# because a mapping asserted without one is an unverifiable premise underneath
+# every retrieval number in the paper.
+#
+# Each phase lists the techniques an alert raised during that phase could
+# reasonably be grounded in. The set is deliberately small: adding loosely
+# related techniques inflates recall without the retriever having improved.
+# Scoring treats the list as a relevant set, so retrieving any member counts.
+#
+# What this mapping is not: a claim that every alert inside a phase window was
+# caused by the attack. Window labels are `ambiguous` for that reason, and
+# retrieval is scored only on alerts the event-level alignment confirms as
+# attack alerts.
+
+phases:
+  network_scans:
+    techniques: [T1595.001, T1046]
+    rationale: >-
+      Host and port sweeps against the perimeter from an external address.
+      T1595.001 is scanning of IP blocks from outside; T1046 covers the service
+      discovery the same traffic performs once a host answers.
+
+  service_scans:
+    techniques: [T1595.002, T1046]
+    rationale: >-
+      Version and service enumeration against hosts already found. T1595.002 is
+      vulnerability scanning, which is what version probing is in ATT&CK terms.
+
+  dirb:
+    techniques: [T1595.003, T1083]
+    rationale: >-
+      Directory and file brute forcing against the web application, which is
+      what produces the volume of 404 responses that dominates this corpus.
+      T1595.003 is wordlist scanning. T1083 is included because the attacker is
+      enumerating files and directories, which is the same intent from the
+      host's point of view.
+
+  wpscan:
+    techniques: [T1595.002, T1595.003]
+    rationale: >-
+      WordPress enumeration probes known plugin and user paths from a list, so
+      it is wordlist scanning, and it tests for known vulnerable components,
+      which is vulnerability scanning.
+
+  webshell:
+    techniques: [T1505.003, T1190, T1059]
+    rationale: >-
+      Upload of a web shell and command execution through it. T1505.003 is the
+      shell itself, T1190 the exploitation of the public-facing application that
+      allowed the upload, T1059 the commands subsequently run.
+
+  cracking:
+    techniques: [T1110, T1110.001]
+    rationale: >-
+      Credential brute forcing. Both the parent technique and password guessing
+      are accepted, since an alert may describe either the attempt volume or an
+      individual failure.
+
+  reverse_shell:
+    techniques: [T1059, T1071]
+    rationale: >-
+      An outbound interactive shell. T1059 is the interpreter executing
+      commands, T1071 the application-layer channel carrying them.
+
+  privilege_escalation:
+    techniques: [T1068, T1548]
+    rationale: >-
+      Local escalation to root. T1068 covers exploitation for privilege
+      escalation; T1548 covers abuse of an elevation mechanism such as sudo,
+      which is what the audit and auth log alerts in this data set record.
+
+  service_stop:
+    techniques: [T1489]
+    rationale: >-
+      Stopping services on the victim. T1489 is the direct match and nothing
+      else applies.
+
+  dnsteal:
+    techniques: [T1048.003, T1071.004]
+    rationale: >-
+      Exfiltration encoded in DNS queries. T1048.003 is exfiltration over an
+      unencrypted non-C2 protocol; T1071.004 is DNS used as the channel. The
+      volume of DNS alerts this produces makes it the largest attack class in
+      several scenarios.
+
+# Event-level attack step labels from AIT-LDSv2 that do not correspond to a
+# phase in labels.csv. They describe the attacker's position rather than a
+# distinct action, so they are not scored.
+not_scored:
+  - attacker
+  - attacker_http
+  - attacker_vpn
+  - foothold
+  - escalated_command
+  - escalated_sudo_command
+  - escalated_sudo_session
+  - attacker_change_user
+  - dnsteal-received
+  - dnsteal-dropped
+  - exfiltration-service

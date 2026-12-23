@@ -1,0 +1,36 @@
+{
+  "scenario": "russellmitchell",
+  "index": {
+    "files": 8,
+    "lines": 295243,
+    "annotations": 61862,
+    "annotations_past_end_of_file": 0,
+    "distinct_annotated_contents": 61512
+  },
+  "outcomes": {
+    "benign": 24663,
+    "uncoverable": 9186,
+    "attack": 7639
+  },
+  "alerts_without_full_log": 9186,
+  "alerts_in_other_scenarios_untouched": 0,
+  "attack_steps": {
+    "foothold": 7633,
+    "attacker_http": 7633,
+    "dirb": 4459,
+    "wpscan": 3168,
+    "service_scan": 6,
+    "escalate": 6,
+    "escalated_sudo_command": 5,
+    "escalated_command": 5,
+    "escalated_sudo_session": 3,
+    "attacker_change_user": 2
+  },
+  "window_label_vs_event_label": {
+    "ambiguous -> attack": 7639,
+    "ambiguous -> benign": 685,
+    "ambiguous -> uncoverable": 213,
+    "benign -> benign": 23978,
+    "benign -> uncoverable": 8973
+  }
+}
