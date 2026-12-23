@@ -1,0 +1,52 @@
+{
+  "corpus": "tmp_rm.jsonl",
+  "model": "BAAI/bge-small-en-v1.5",
+  "indexed": 20000,
+  "queried": 2000,
+  "label_counts": {
+    "benign": 18550,
+    "attack": 1450
+  },
+  "rule_majority_baseline": {
+    "queries": 20000,
+    "accuracy": 0.9977
+  },
+  "k": {
+    "1": {
+      "all_neighbours": {
+        "queries": 2000,
+        "vote_accuracy": 0.9995,
+        "mean_share": 0.9995
+      },
+      "different_rule_only": {
+        "queries": 2000,
+        "vote_accuracy": 0.9985,
+        "mean_share": 0.9985
+      }
+    },
+    "5": {
+      "all_neighbours": {
+        "queries": 2000,
+        "vote_accuracy": 1.0,
+        "mean_share": 0.9996
+      },
+      "different_rule_only": {
+        "queries": 2000,
+        "vote_accuracy": 0.9975,
+        "mean_share": 0.998
+      }
+    },
+    "10": {
+      "all_neighbours": {
+        "queries": 2000,
+        "vote_accuracy": 1.0,
+        "mean_share": 0.9993500000000001
+      },
+      "different_rule_only": {
+        "queries": 2000,
+        "vote_accuracy": 0.9975,
+        "mean_share": 0.9977999999999999
+      }
+    }
+  }
+}
